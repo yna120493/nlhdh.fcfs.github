@@ -41,7 +41,7 @@ int main() {
     // Bước 1: Sắp xếp các tiến trình theo thời gian đến
     sort(p.begin(), p.end(), compareArrival);
 
-    // Bước 2: Tính toán logic FCFS cho 6 thông số
+    // Bước 2: Tính toán logic FCFS
     int currentTime = 0;
     float totalWT = 0;
     float totalTAT = 0;
@@ -57,15 +57,14 @@ int main() {
         p[i].turnaround = p[i].complete - p[i].arrival;
         // 3. Tính Waiting Time: Thời gian chờ = Tổng thời gian - Thời gian xử lý
         p[i].waiting = p[i].turnaround - p[i].burst;
-        //4. Tính tổng thời gian chờchờ
+        //4. Tính tổng thời gian chờ
         totalWT += p[i].waiting;
-        // 5. Tổng thời gian hoàn hànhtt
+        // 5. Tổng thời gian hoàn hành
         totalTAT += p[i].turnaround;
         // Cập nhật mốc thời gian hiện tại của hệ thống
         currentTime = p[i].complete;
     }
-
-    // Bước 3: In bảng kết quả 6 cột
+    // Bước 3: In kết quả ra bảng
     cout <<"\nKET QUA DIEU PHOI FCFS:\n";
     cout << left << setw(8) << "PID"
          << setw(11) << "Arrival"
